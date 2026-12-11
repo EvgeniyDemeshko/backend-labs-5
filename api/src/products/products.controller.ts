@@ -31,7 +31,8 @@ import { Product } from './product.entity';
 import { productPaginationConfig, ProductsService } from './products.service';
 
 @ApiTags('Products')
-@ApiOAuth2(['openid'], 'keycloak')
+@ApiOAuth2(['openid', 'profile'], 'authorizationCode')
+@ApiOAuth2(['openid'], 'clientCredentials')
 @Controller('products')
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}

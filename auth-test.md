@@ -50,4 +50,4 @@ Authorization code проходить форму входу Keycloak і обмі
 }
 ```
 
-Swagger UI відкривається на http://localhost:3000/api. У специфікації `/api-json` є потоки `authorizationCode` і `clientCredentials`. Token endpoint Keycloak віддає `Access-Control-Allow-Origin: http://localhost:3000`, тож браузерний клієнт Swagger може обміняти код на токен.
+Swagger UI відкривається на http://localhost:3000/api. У специфікації `/api-json` є окремі схеми `authorizationCode` і `clientCredentials`. Ті самі виклики зняті в `screenshots`: `viewer` читає список (200) і не може створити запис (403), `writer` не читає список (403) і створює категорію (201), service account через client credentials читає список (200).

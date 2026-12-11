@@ -31,8 +31,7 @@ async function bootstrap() {
     .addOAuth2(
       {
         type: 'oauth2',
-        description:
-          'Keycloak client products-app: authorization code і client credentials.',
+        description: 'Keycloak products-app, потік authorization code.',
         flows: {
           authorizationCode: {
             authorizationUrl: `${issuer}/auth`,
@@ -43,6 +42,15 @@ async function bootstrap() {
               email: 'Email',
             },
           },
+        },
+      },
+      'authorizationCode',
+    )
+    .addOAuth2(
+      {
+        type: 'oauth2',
+        description: 'Keycloak products-app, потік client credentials.',
+        flows: {
           clientCredentials: {
             tokenUrl: `${issuer}/token`,
             scopes: {
@@ -51,7 +59,7 @@ async function bootstrap() {
           },
         },
       },
-      'keycloak',
+      'clientCredentials',
     )
     .build();
   const document = SwaggerModule.createDocument(app, config);

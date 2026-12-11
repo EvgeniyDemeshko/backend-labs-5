@@ -53,3 +53,5 @@ Keycloak 24 не використовує префікс `/auth`. Адреса �
 Swagger описує два потоки OAuth 2.0 клієнта `products-app`: `authorizationCode` і `clientCredentials`. Кнопка Authorize у Swagger підставляє client id і секрет.
 
 Колекція Postman: `postman/products-api.postman_collection.json`. Запити й відповіді перевірки: `auth-test.md`. Повторити перевірку: `node scripts/auth-test.mjs` (Keycloak і API мають уже працювати).
+
+Знімки ходу роботи лежать у `screenshots`: консоль Keycloak, клієнт `products-app`, ролі, користувачі `viewer` і `writer`, service account, а також Swagger з authorization code і client credentials.

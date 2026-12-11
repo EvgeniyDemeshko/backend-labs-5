@@ -34,7 +34,8 @@ import { UpdateCategoryDto } from './dto/update-category.dto';
 import { Category } from './category.entity';
 
 @ApiTags('Categories')
-@ApiOAuth2(['openid'], 'keycloak')
+@ApiOAuth2(['openid', 'profile'], 'authorizationCode')
+@ApiOAuth2(['openid'], 'clientCredentials')
 @Controller('categories')
 export class CategoriesController {
   constructor(private readonly categoriesService: CategoriesService) {}
